@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cartagena Segura - Mapa de Zonas</title>
+    <!-- Material Symbols Outlined -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161d1f",
+                        "on-primary-container": "#959c9f",
+                        "primary-fixed-dim": "#c1c8ca",
+                        "surface-variant": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed": "#191c1f",
+                        "on-tertiary-container": "#a99790",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1b1c",
+                        "tertiary-fixed": "#f3ded7",
+                        "tertiary-fixed-dim": "#d6c3bb",
+                        "primary-fixed": "#dde4e6",
+                        "tertiary-container": "#3c302b",
+                        "on-tertiary-fixed-variant": "#51443f",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#241915",
+                        "primary-container": "#2d3436",
+                        "on-secondary-container": "#606366",
+                        "inverse-surface": "#313030",
+                        "secondary": "#5c5e62",
+                        "primary": "#181f21",
+                        "secondary-container": "#dedfe3",
+                        "inverse-primary": "#c1c8ca",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#e1e2e6",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#c5c6ca",
+                        "surface-tint": "#586062",
+                        "surface-container": "#f0eded",
+                        "outline-variant": "#c3c7c8",
+                        "on-surface-variant": "#434749",
+                        "tertiary": "#261b17",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#41484a",
+                        "surface-bright": "#fcf9f8",
+                        "outline": "#747879",
+                        "surface-container-high": "#eae7e7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "on-background": "#1b1b1c",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "12px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "container-padding": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-bold": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles to ensure proper rendering */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+    <style>
+        /* Desktop aspect ratio simulation */
+        @media (min-width: 768px) {
+            body {
+                background-color: #e5e7eb;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            #app-shell {
+                width: 320px;
+                height: 640px;
+                position: relative;
+                overflow: hidden;
+                background: white;
+                border-radius: 32px;
+                border: 4px solid #374151;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            }
+        }
+
+        @media (max-width: 767px) {
+            #app-shell {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .view {
+            display: none;
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        /* Content views need padding to avoid being under the header/footer */
+        #view-stats,
+        #view-profile {
+            padding-top: 64px;
+            padding-bottom: 80px;
+        }
+
+        .view.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-background w-full h-screen relative font-body-md text-body-md text-on-background overflow-hidden">
+    <div id="app-shell">
+        <!-- Splash Screen (Inside Shell) -->
+        <div id="splash-screen" class="absolute inset-0 z-[200] bg-zinc-900 flex flex-col items-center justify-center transition-opacity duration-700">
+            <div class="w-20 h-20 bg-red-600 rounded-2xl flex items-center justify-center mb-4 shadow-2xl shadow-red-500/20 animate-pulse">
+                <!-- Custom Shield SVG -->
+                <svg viewBox="0 0 24 24" class="w-10 h-10 fill-white" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.54-3 8.79-7 9.91a11.1 11.1 0 01-7-9.91v-4.7l7-3.12zm0 4.32a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"></path>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-black text-white uppercase tracking-tighter">Cartagena Segura</h1>
+            <p class="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-2">Cuidándonos entre todos</p>
+            <div class="mt-12 w-8 h-8 border-2 border-zinc-800 border-t-red-600 rounded-full animate-spin"></div>
+        </div>
+
+        <!-- TopAppBar (Shared Component) -->
+        <header
+            class="bg-white dark:bg-zinc-900 flex justify-between items-center w-full px-4 h-16 absolute top-0 border-b border-zinc-100 dark:border-zinc-800 shadow-sm z-50">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-zinc-800 dark:text-zinc-100"
+                    style="font-variation-settings: 'FILL' 1;">shield_locked</span>
+                <h1
+                    class="font-inter text-base font-bold tracking-tight text-xl font-black text-zinc-800 dark:text-zinc-100">
+                    Cartagena Segura</h1>
+            </div>
+            <div>
+                <img alt="Delivery Driver Profile"
+                    class="w-8 h-8 rounded-full border border-surface-variant object-cover"
+                    data-alt="Close up professional portrait of a delivery driver wearing a helmet, neutral expression"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLittaM9XhK57jI26XUB8uqgTSKWeHd0Vo4JIwmfy0kidSgYiafn7n4Yvp59FfBMNDLZ-IA-7UtItAwi5IhTyts_MtTLrtuGKKdrKBUztDaxQzq1mebedE_ppahA2nHScQtyPx3jrkTOtOSt1M7cHSK0i_JQpc7t3EgZu9z5xT_ZNpEehwquaJFwOmnEZlOX4updwjyxK_0zcO5OgNEwCBwbrZIKv_Lga1zTx39UEUKKKtMXqoytjGKx2p91B-VqVe9cxC3343Ifh_" />
+            </div>
+        </header>
+
+        <!-- Leaflet CSS & JS -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <!-- View: Map -->
+        <div id="view-map" class="view active overflow-hidden">
+            <!-- Leaflet Map Container -->
+            <div id="map" class="absolute inset-0 z-0"></div>
+
+            <!-- Map Overlays / Filters -->
+            <div id="filter-container"
+                class="absolute top-20 left-4 right-4 z-40 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                <button onclick="applyFilter('todo', this)"
+                    class="filter-btn bg-zinc-900 text-white px-4 py-1.5 rounded-full text-[10px] font-bold shadow-md whitespace-nowrap">Todo</button>
+                <button onclick="applyFilter('robo', this)"
+                    class="filter-btn bg-white/90 backdrop-blur-md text-zinc-600 px-4 py-1.5 rounded-full text-[10px] font-bold shadow-md whitespace-nowrap">Robos</button>
+                <button onclick="applyFilter('atraco', this)"
+                    class="filter-btn bg-white/90 backdrop-blur-md text-zinc-600 px-4 py-1.5 rounded-full text-[10px] font-bold shadow-md whitespace-nowrap">Atracos</button>
+                <button onclick="applyFilter('accidente', this)"
+                    class="filter-btn bg-white/90 backdrop-blur-md text-zinc-600 px-4 py-1.5 rounded-full text-[10px] font-bold shadow-md whitespace-nowrap">Accidentes</button>
+                <button onclick="applyFilter('seguro', this)"
+                    class="filter-btn bg-white/90 backdrop-blur-md text-zinc-600 px-4 py-1.5 rounded-full text-[10px] font-bold shadow-md whitespace-nowrap">Seguridad</button>
+            </div>
+
+            <!-- Zone Information Sheet (Hidden by default) -->
+            <div class="absolute bottom-20 left-2 right-2 z-40 transition-all duration-300 transform translate-y-[150%] opacity-0"
+                id="zone-info" style="max-height: 45%;">
+                <article
+                    class="bg-white rounded-2xl shadow-xl border border-zinc-100 flex flex-col overflow-hidden max-h-full">
+                    <div class="p-4 flex flex-col gap-2 overflow-y-auto">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col gap-1">
+                                <h2 class="text-base font-black text-on-surface leading-tight" id="zone-name">Nombre
+                                    Zona</h2>
+                                <div id="zone-badge"
+                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold text-[9px] w-fit">
+                                    <span class="material-symbols-outlined text-[10px]">warning</span> <span
+                                        id="zone-level">NIVEL</span>
+                                </div>
+                            </div>
+                            <button onclick="hideZone()" class="text-zinc-400 p-1 rounded-full"><span
+                                    class="material-symbols-outlined text-[18px]">close</span></button>
+                        </div>
+                        <p class="text-[11px] text-zinc-600 leading-normal" id="zone-desc">Descripción detallada del
+                            incidente...</p>
+                        <div class="flex gap-2 mt-2">
+                            <a id="zone-link" href="#" target="_blank"
+                                class="flex-grow bg-red-600 text-white py-2.5 rounded-lg font-bold text-[10px] flex justify-center items-center gap-2">
+                                <span class="material-symbols-outlined text-[14px]">newspaper</span> Ver Noticia Real
+                            </a>
+                            <button class="bg-zinc-100 text-zinc-600 px-3 rounded-lg"><span
+                                    class="material-symbols-outlined text-[18px]">share</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div> <!-- End #view-map -->
+
+        <!-- View: Stats -->
+        <div id="view-stats" class="view">
+            <div class="p-4 space-y-6 overflow-y-auto h-full pb-32 scrollbar-hide">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-black uppercase tracking-tighter">Radar en Vivo</h2>
+                    <span class="px-2 py-1 bg-red-50 text-red-600 text-[8px] font-black rounded-full animate-pulse uppercase">En vivo</span>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest px-1">Alertas recientes</p>
+                    
+                    <div class="bg-white p-4 rounded-2xl border border-zinc-100 shadow-sm flex gap-4 items-start">
+                        <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0">
+                            <!-- Warning Triangle SVG -->
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-zinc-900">Sospechoso en moto</p>
+                            <p class="text-[11px] text-zinc-500 leading-tight mt-1">Visto merodeando cerca de la Cra 2 en Bocagrande. Precaución.</p>
+                            <p class="text-[9px] font-bold text-zinc-400 mt-2">Hace 8 minutos</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-zinc-100 shadow-sm flex gap-4 items-start opacity-80">
+                        <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                            <!-- Car/Accident SVG -->
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-zinc-900">Choque - Pedro Heredia</p>
+                            <p class="text-[11px] text-zinc-500 leading-tight mt-1">Accidente leve sentido Bazurto. Carril bloqueado.</p>
+                            <p class="text-[9px] font-bold text-zinc-400 mt-2">Hace 22 minutos</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-zinc-100 shadow-sm flex gap-4 items-start opacity-60">
+                        <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0">
+                            <!-- People/Group SVG -->
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-zinc-900">Intento de hurto</p>
+                            <p class="text-[11px] text-zinc-500 leading-tight mt-1">Sector Torices. Presencia policial reforzada en la zona.</p>
+                            <p class="text-[9px] font-bold text-zinc-400 mt-2">Hace 45 minutos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900 p-6 rounded-3xl text-white">
+                    <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Resumen del Gremio</p>
+                    <div class="mt-4 grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <p class="text-2xl font-black">12</p>
+                            <p class="text-[8px] font-bold uppercase text-zinc-500">Eventos Hoy</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-black text-green-500">3</p>
+                            <p class="text-[8px] font-bold uppercase text-zinc-500">CAIs Activos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Profile -->
+        <div id="view-profile" class="view bg-zinc-50">
+            <div class="px-5 pt-10 pb-12 space-y-6 font-inter">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full border-2 border-zinc-900 p-0.5">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLittaM9XhK57jI26XUB8uqgTSKWeHd0Vo4JIwmfy0kidSgYiafn7n4Yvp59FfBMNDLZ-IA-7UtItAwi5IhTyts_MtTLrtuGKKdrKBUztDaxQzq1mebedE_ppahA2nHScQtyPx3jrkTOtOSt1M7cHSK0i_JQpc7t3EgZu9z5xT_ZNpEehwquaJFwOmnEZlOX4updwjyxK_0zcO5OgNEwCBwbrZIKv_Lga1zTx39UEUKKKtMXqoytjGKx2p91B-VqVe9cxC3343Ifh_"
+                            class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <div>
+                        <h2 class="text-base font-black text-zinc-900">Usuario</h2>
+                        <div
+                            class="flex items-center gap-1 text-[9px] font-bold text-zinc-400 uppercase tracking-widest">
+                            <span class="material-symbols-outlined text-[12px] text-green-600">verified</span>
+                            Domiciliario Verificado
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white p-3 rounded-xl border border-zinc-100 shadow-sm">
+                        <p class="text-[8px] font-bold text-zinc-400 uppercase tracking-widest mb-1">Reportes</p>
+                        <p class="text-xl font-black text-zinc-900">12</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-zinc-100 shadow-sm">
+                        <p class="text-[8px] font-bold text-zinc-400 uppercase tracking-widest mb-1">Puntos</p>
+                        <p class="text-xl font-black text-zinc-900">120</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest px-1">Configuración</p>
+                    <div class="bg-white rounded-xl border border-zinc-100 overflow-hidden shadow-sm">
+                        <div onclick="toggleSetting('toggle-alerts')" class="w-full flex items-center justify-between p-4 border-b border-zinc-50 active:bg-zinc-50 cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-zinc-400 text-lg">notifications_active</span>
+                                <span class="text-xs font-bold text-zinc-700">Alertas en Tiempo Real</span>
+                            </div>
+                            <div id="toggle-alerts-bg" class="w-8 h-4 bg-zinc-900 rounded-full relative transition-colors duration-200">
+                                <div id="toggle-alerts-dot" class="w-2.5 h-2.5 bg-white rounded-full absolute right-1 top-0.75 translate-y-[1.5px] transition-all duration-200"></div>
+                            </div>
+                        </div>
+                        <div onclick="toggleSetting('toggle-loc')" class="w-full flex items-center justify-between p-4 active:bg-zinc-50 cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-zinc-400 text-lg">location_on</span>
+                                <span class="text-xs font-bold text-zinc-700">Compartir Ubicación</span>
+                            </div>
+                            <div id="toggle-loc-bg" class="w-8 h-4 bg-zinc-200 rounded-full relative transition-colors duration-200">
+                                <div id="toggle-loc-dot" class="w-2.5 h-2.5 bg-white rounded-full absolute left-1 top-0.75 translate-y-[1.5px] transition-all duration-200"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    class="w-full bg-zinc-100 text-zinc-600 rounded-xl py-4 text-[10px] font-black uppercase tracking-widest active:scale-95 transition-transform">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+
+        <!-- View: Report (Overlay) -->
+        <div id="view-report"
+            class="absolute inset-0 z-[60] bg-white translate-y-full transition-transform duration-300 ease-in-out">
+            <header class="bg-white flex justify-between items-center w-full px-4 h-14 border-b border-zinc-100 z-50">
+                <button onclick="switchView('map')" class="p-1"><span
+                        class="material-symbols-outlined text-zinc-400">close</span></button>
+                <span class="font-bold text-sm">Reportar Peligro</span>
+                <div class="w-8"></div>
+            </header>
+            <div class="p-4 space-y-4">
+                <button onclick="handleEmergency()" class="w-full bg-red-600/10 border-2 border-red-600 text-red-600 p-4 rounded-2xl flex items-center justify-center gap-3 animate-pulse">
+                    <span class="material-symbols-outlined font-black text-2xl">emergency_home</span>
+                    <span class="font-black text-sm uppercase tracking-widest">Lanzar Emergencia</span>
+                </button>
+                
+                <div class="bg-red-50 border border-red-100 p-3 rounded-lg flex items-center gap-3">
+                    <span class="material-symbols-outlined text-red-600">info</span>
+                    <p class="text-[10px] text-red-800">Tu reporte ayudará a otros repartidores a evitar zonas de riesgo hoy.</p>
+                </div>
+                <form class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-black text-zinc-400 uppercase">Ubicación del incidente</label>
+                        <div class="relative">
+                            <input id="report-location" class="w-full p-3 bg-zinc-50 border border-zinc-100 rounded-lg text-xs" value="Detectando..." />
+                            <button type="button" onclick="detectGPS()" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-zinc-400 hover:text-red-600">
+                                <span class="material-symbols-outlined text-lg">my_location</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-black text-zinc-400 uppercase">Tipo</label>
+                            <select id="report-type" class="w-full p-3 bg-zinc-50 border border-zinc-100 rounded-lg text-xs">
+                                <option value="robo">Robo</option>
+                                <option value="atraco">Atraco</option>
+                                <option value="accidente">Accidente</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-black text-zinc-400 uppercase">Evidencia</label>
+                            <button id="photo-btn" type="button" onclick="simulatePhotoUpload()" class="w-full p-3 bg-white border border-dashed border-zinc-300 rounded-lg text-[10px] font-bold text-zinc-400 flex items-center justify-center gap-2 transition-colors">
+                                <span class="material-symbols-outlined text-sm">photo_camera</span> <span id="photo-status">Adjuntar Foto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-black text-zinc-400 uppercase">Detalles adicionales</label>
+                        <textarea id="report-details" class="w-full p-3 bg-zinc-50 border border-zinc-100 rounded-lg text-xs h-20 resize-none" placeholder="Describe el sospechoso, vehículo o situación..."></textarea>
+                    </div>
+
+                    <button type="button" onclick="handleReport()" class="w-full bg-zinc-900 text-white py-3.5 rounded-lg font-black text-xs shadow-lg mt-4 uppercase tracking-widest">
+                        Enviar Reporte a Comunidad
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FAB -->
+    <button id="fab-report" onclick="switchView('report')" class="absolute bottom-24 right-4 w-12 h-12 bg-red-600 text-white rounded-full shadow-lg flex items-center justify-center z-40 transition-all active:scale-90">
+      <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">add_alert</span>
+    </button>
+
+    <!-- Emergency Confirmation Modal -->
+    <div id="emergency-modal" class="absolute inset-0 z-[100] bg-zinc-900/60 backdrop-blur-sm flex items-center justify-center p-6 opacity-0 pointer-events-none transition-opacity duration-300">
+      <div class="bg-white w-full rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+        <div class="w-16 h-16 bg-red-600/10 text-red-600 rounded-full flex items-center justify-center mx-auto mb-2 animate-bounce">
+          <span class="material-symbols-outlined text-4xl font-black">emergency</span>
+        </div>
+        <h2 class="text-xl font-black text-zinc-900 uppercase tracking-tighter">¿Peligro Inminente?</h2>
+        <p class="text-xs text-zinc-600 leading-relaxed">
+          No pierdas tiempo con fotos o descripciones. Si estás en peligro real, pulsa el botón rojo. Enviaremos tu ubicación GPS exacta a las autoridades y repartidores cercanos.
+        </p>
+        <div class="space-y-2 pt-2">
+          <button onclick="handleConfirmEmergency()" class="w-full bg-red-600 text-white py-4 rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-red-200 active:scale-95 transition-transform">
+            Confirmar Emergencia
+          </button>
+          <button onclick="hideEmergencyModal()" class="w-full bg-zinc-100 text-zinc-400 py-3 rounded-xl font-bold text-xs uppercase tracking-widest active:scale-95 transition-transform">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generic Success/Status Modal -->
+    <div id="status-modal" class="absolute inset-0 z-[110] bg-zinc-900/40 backdrop-blur-[2px] flex items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-300">
+      <div class="bg-white w-full rounded-2xl p-6 text-center space-y-4 shadow-2xl transform scale-95 transition-transform duration-300" id="status-modal-card">
+        <div id="status-icon-bg" class="w-14 h-14 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-1">
+          <span id="status-icon" class="material-symbols-outlined text-3xl">check_circle</span>
+        </div>
+        <h3 id="status-title" class="text-lg font-black text-zinc-900 leading-tight">Operación Exitosa</h3>
+        <p id="status-message" class="text-[11px] text-zinc-500 leading-relaxed">Tu acción ha sido procesada correctamente por el sistema.</p>
+        <button onclick="hideStatusModal()" class="w-full bg-zinc-900 text-white py-3 rounded-xl font-black text-[10px] uppercase tracking-widest active:scale-95 transition-transform">
+          Entendido
+        </button>
+      </div>
+    </div>
+
+    <!-- Mini Toast (For quick feedback) -->
+    <div id="toast" class="absolute top-20 left-1/2 -translate-x-1/2 z-[120] bg-zinc-900 text-white px-4 py-2 rounded-full text-[10px] font-bold shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none">
+      Mensaje del sistema
+    </div>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="absolute bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/95 backdrop-blur-md border-t border-zinc-100 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-2xl">
+            <button id="nav-map" onclick="switchView('map')" class="nav-item active">
+                <span class="material-symbols-outlined">map</span>
+                <span>Mapa</span>
+            </button>
+            <button id="nav-stats" onclick="switchView('stats')" class="nav-item">
+                <span class="material-symbols-outlined">analytics</span>
+                <span>Stats</span>
+            </button>
+            <button id="nav-profile" onclick="switchView('profile')" class="nav-item">
+                <span class="material-symbols-outlined">person</span>
+                <span>Perfil</span>
+            </button>
+        </nav>
+    </div> <!-- End #app-shell -->
+
+    <style>
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #94a3b8;
+            width: 25%;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-item span:first-child {
+            font-size: 18px;
+            font-variation-settings: 'FILL' 0;
+        }
+
+        .nav-item span:last-child {
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .nav-item.active {
+            color: #000;
+        }
+
+        .nav-item.active span:first-child {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Leaflet customization */
+        .leaflet-control-zoom {
+            display: none !important;
+        }
+
+        .leaflet-container {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <script>
+        // Map Logic
+        var map = L.map('map', { zoomControl: false }).setView([10.42, -75.53], 13);
+        L.tileLayer('https://{s}.tile.osm.org/{z}/{x}/{y}.png', {
+            attribution: '© OSM'
+        }).addTo(map);
+
+        // Color definitions
+        const HIGH_COLOR = '#ef4444';
+        const MOD_COLOR = '#f59e0b';
+        const ACCIDENT_COLOR = '#3b82f6';
+        const SAFE_COLOR = '#22c55e';
+
+        // Zones Data
+        const zones = [
+            {
+                name: "Centro Histórico",
+                level: "ALTO",
+                category: "robo",
+                desc: "Alerta por inseguridad y asaltos a repartidores de plataformas en el sector amurallado. Fuente: Infobae 2022.",
+                link: "https://www.infobae.com/america/colombia/2022/04/05/alerta-en-cartagena-por-inseguridad-en-el-centro-historico/",
+                type: "polygon",
+                coords: [[10.423, -75.553], [10.426, -75.549], [10.421, -75.545], [10.418, -75.550]],
+                color: HIGH_COLOR
+            },
+            {
+                name: "Sector Torices",
+                level: "ALTO",
+                category: "atraco",
+                desc: "Captura de dos hombres judicializados por robos violentos con arma blanca. Fuente: Denuncias CTG 2025.",
+                link: "https://www.eluniversal.com.co/sucesos/2025/01/22/en-torices-capturan-a-dos-hombres-por-hurto-calificado/",
+                type: "circle",
+                coords: [10.428, -75.535],
+                radius: 300,
+                color: HIGH_COLOR
+            },
+            {
+                name: "Barrio España",
+                level: "ALTO",
+                category: "atraco",
+                desc: "Incremento de atracos a mensajeros y repartidores en horas de la noche. Denuncias recurrentes en el sector.",
+                link: "https://www.eluniversal.com.co/sucesos/2025/01/15/ola-de-atracos-en-el-barrio-espana-vecinos-piden-mas-seguridad/",
+                type: "circle",
+                coords: [10.415, -75.515],
+                radius: 250,
+                color: HIGH_COLOR
+            },
+            {
+                name: "Bocagrande",
+                level: "MODERADO",
+                category: "robo",
+                desc: "Reportes de hurto a pertenencias y vehículos en zonas comerciales. Vigilancia reforzada.",
+                link: "https://www.eluniversal.com.co/sucesos/2024/11/10/capturan-a-hombre-por-hurto-en-bocagrande/",
+                type: "polygon",
+                coords: [[10.407, -75.557], [10.400, -75.558], [10.395, -75.552], [10.403, -75.550]],
+                color: MOD_COLOR
+            },
+            {
+                name: "Av. Pedro de Heredia",
+                level: "ALTO",
+                category: "accidente",
+                desc: "Accidente grave involucrando bus de Transcaribe. Congestión alta en carril de solo bus.",
+                link: "https://www.eluniversal.com.co/sucesos/2024/12/20/accidente-en-la-pedro-de-heredia-deja-tres-heridos/",
+                type: "circle",
+                coords: [10.414, -75.525],
+                radius: 200,
+                color: ACCIDENT_COLOR
+            },
+            {
+                name: "Túnel de Crespo",
+                level: "MODERADO",
+                category: "accidente",
+                desc: "Colisión por exceso de velocidad. Restricción parcial de flujo vehicular.",
+                link: "https://www.eluniversal.com.co/sucesos/2024/10/05/accidente-en-el-tunel-de-crespo-genera-caos-vial/",
+                type: "circle",
+                coords: [10.445, -75.515],
+                radius: 180,
+                color: ACCIDENT_COLOR
+            },
+            {
+                name: "CAI Bocagrande",
+                level: "SEGURO",
+                category: "seguro",
+                desc: "Punto de apoyo policial. Recomendado como refugio seguro si percibes actividad sospechosa en el sector.",
+                link: "https://www.policia.gov.co/",
+                type: "circle",
+                coords: [10.403, -75.552],
+                radius: 120,
+                color: SAFE_COLOR
+            },
+            {
+                name: "CAI Torices",
+                level: "SEGURO",
+                category: "seguro",
+                desc: "Estación de policía con patrullaje constante. Reportado como punto de apoyo comunitario.",
+                link: "https://www.policia.gov.co/",
+                type: "circle",
+                coords: [10.425, -75.530],
+                radius: 120,
+                color: SAFE_COLOR
+            },
+            {
+                name: "CAI Plaza de la Paz",
+                level: "SEGURO",
+                category: "seguro",
+                desc: "Punto de refugio y vigilancia 24h dentro del Centro Histórico. Recomendado como punto de encuentro seguro.",
+                link: "https://www.policia.gov.co/",
+                type: "circle",
+                coords: [10.422, -75.548],
+                radius: 100,
+                color: SAFE_COLOR
+            }
+        ];
+
+        let currentLayers = [];
+
+        function renderMap(categoryFilter = 'todo') {
+            currentLayers.forEach(l => map.removeLayer(l));
+            currentLayers = [];
+
+            zones.filter(z => categoryFilter === 'todo' || z.category === categoryFilter).forEach(z => {
+                let layer;
+                if (z.type === 'polygon') {
+                    layer = L.polygon(z.coords, { color: z.color, weight: 2, fillOpacity: 0.3 });
+                } else {
+                    layer = L.circle(z.coords, { radius: z.radius, color: z.color, weight: 2, fillOpacity: 0.3 });
+                }
+                layer.on('click', () => showZone(z.name, z.level, z.desc, z.link, z.color));
+                layer.addTo(map);
+                currentLayers.push(layer);
+            });
+        }
+
+        function applyFilter(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-zinc-900', 'text-white');
+                b.classList.add('bg-white/90', 'text-zinc-600');
+            });
+            btn.classList.remove('bg-white/90', 'text-zinc-600');
+            btn.classList.add('bg-zinc-900', 'text-white');
+            renderMap(category);
+            hideZone();
+        }
+
+        function showZone(name, level, desc, link, color) {
+            document.getElementById('zone-name').innerText = name;
+            document.getElementById('zone-level').innerText = level;
+            document.getElementById('zone-desc').innerText = desc;
+            document.getElementById('zone-link').href = link;
+
+            const badge = document.getElementById('zone-badge');
+            const icon = badge.querySelector('.material-symbols-outlined');
+
+            if (color === HIGH_COLOR) {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold text-[8px] w-fit bg-red-50 text-red-600 border border-red-100';
+                icon.innerText = 'warning';
+            } else if (color === MOD_COLOR) {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold text-[8px] w-fit bg-amber-50 text-amber-600 border border-amber-100';
+                icon.innerText = 'warning';
+            } else if (color === ACCIDENT_COLOR) {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold text-[8px] w-fit bg-blue-50 text-blue-600 border border-blue-100';
+                icon.innerText = 'car_crash';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold text-[8px] w-fit bg-green-50 text-green-600 border border-green-100';
+                icon.innerText = 'verified_user';
+            }
+
+            const info = document.getElementById('zone-info');
+            info.classList.remove('translate-y-[150%]', 'opacity-0');
+            info.classList.add('translate-y-0', 'opacity-100');
+        }
+
+        function hideZone() {
+            const info = document.getElementById('zone-info');
+            info.classList.add('translate-y-[150%]', 'opacity-0');
+            info.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+    function handleReport() {
+        const loc = document.getElementById('report-location').value;
+        const details = document.getElementById('report-details').value;
+        
+        if (!loc || loc === 'Detectando...' || !details.trim()) {
+            showToast('Añade ubicación y detalles para avisar a los demás');
+            return;
+        }
+
+        showStatusModal('Reporte Enviado', 'Tu información ha sido compartida con la comunidad. Gracias por cuidarnos.', 'check_circle', 'green');
+        switchView('map');
+        
+        // Reset form
+        document.getElementById('report-details').value = '';
+        document.getElementById('photo-status').innerText = 'Adjuntar Foto';
+        document.getElementById('photo-btn').classList.remove('bg-green-50', 'border-green-200', 'text-green-600');
+    }
+
+    function handleEmergency() {
+        const modal = document.getElementById('emergency-modal');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function hideEmergencyModal() {
+        const modal = document.getElementById('emergency-modal');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function handleConfirmEmergency() {
+        hideEmergencyModal();
+        const closest = getClosestCAI();
+        showStatusModal('EMERGENCIA LANZADA', `Tu ubicación ha sido enviada.\n\nREFUGIO: Dirígete de inmediato al ${closest.name}.`, 'emergency', 'red');
+        switchView('map');
+    }
+
+    function showStatusModal(title, msg, icon, color = 'green') {
+        document.getElementById('status-title').innerText = title;
+        document.getElementById('status-message').innerText = msg;
+        document.getElementById('status-icon').innerText = icon;
+        
+        const bg = document.getElementById('status-icon-bg');
+        if (color === 'red') {
+            bg.className = 'w-14 h-14 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-1';
+        } else {
+            bg.className = 'w-14 h-14 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-1';
+        }
+
+        const modal = document.getElementById('status-modal');
+        const card = document.getElementById('status-modal-card');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        card.classList.remove('scale-95');
+        card.classList.add('scale-100');
+    }
+
+    function hideStatusModal() {
+        const modal = document.getElementById('status-modal');
+        const card = document.getElementById('status-modal-card');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        card.classList.add('scale-95');
+        card.classList.remove('scale-100');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2500);
+    }
+
+    function getClosestCAI() {
+        const center = map.getCenter();
+        let closest = null;
+        let minDist = Infinity;
+        
+        zones.filter(z => z.category === 'seguro').forEach(z => {
+            const zLat = z.coords[0];
+            const zLng = z.coords[1];
+            const dist = Math.sqrt(Math.pow(center.lat - zLat, 2) + Math.pow(center.lng - zLng, 2));
+            if (dist < minDist) {
+                minDist = dist;
+                closest = z;
+            }
+        });
+        return closest || { name: "CAI más cercano" };
+    }
+
+    function detectGPS() {
+        const input = document.getElementById('report-location');
+        input.value = "Ubicando...";
+        showToast('Accediendo al GPS...');
+        setTimeout(() => {
+            input.value = "Calle 30, Sector Bazurto";
+            showToast('Ubicacion actualizada');
+        }, 1200);
+    }
+
+    function simulatePhotoUpload() {
+        const btn = document.getElementById('photo-btn');
+        const status = document.getElementById('photo-status');
+        showToast('Abriendo camara...');
+        setTimeout(() => {
+            status.innerText = 'Foto Adjuntada';
+            btn.classList.add('bg-green-50', 'border-green-200', 'text-green-600');
+            showToast('Evidencia lista');
+        }, 800);
+    }
+
+        function toggleSetting(id) {
+            const bg = document.getElementById(id + '-bg');
+            const dot = document.getElementById(id + '-dot');
+            const isActive = bg.classList.contains('bg-zinc-900');
+            
+            if (isActive) {
+                bg.classList.remove('bg-zinc-900');
+                bg.classList.add('bg-zinc-200');
+                dot.classList.remove('right-1');
+                dot.classList.add('left-1');
+            } else {
+                bg.classList.remove('bg-zinc-200');
+                bg.classList.add('bg-zinc-900');
+                dot.classList.remove('left-1');
+                dot.classList.add('right-1');
+            }
+        }
+
+        function switchView(viewId) {
+            if (viewId === 'report') {
+                document.getElementById('view-report').classList.remove('translate-y-full');
+                return;
+            }
+            document.getElementById('view-report').classList.add('translate-y-full');
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const nav = document.getElementById('nav-' + viewId);
+            if (nav) nav.classList.add('active');
+
+            const fab = document.getElementById('fab-report');
+            if (viewId === 'profile') { fab.style.opacity = '0'; fab.style.pointerEvents = 'none'; }
+            else { fab.style.opacity = '1'; fab.style.pointerEvents = 'auto'; }
+
+            hideZone();
+            if (viewId === 'map') {
+                setTimeout(() => { map.invalidateSize(); }, 300);
+            }
+        }
+
+        // Initial render
+        renderMap();
+
+        // Splash screen timeout
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            splash.classList.add('opacity-0');
+            setTimeout(() => splash.remove(), 700);
+        }, 1500);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Reportar Incidente - Cartagena Segura</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161d1f",
+                        "on-primary-container": "#959c9f",
+                        "primary-fixed-dim": "#c1c8ca",
+                        "surface-variant": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed": "#191c1f",
+                        "on-tertiary-container": "#a99790",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1b1c",
+                        "tertiary-fixed": "#f3ded7",
+                        "tertiary-fixed-dim": "#d6c3bb",
+                        "primary-fixed": "#dde4e6",
+                        "tertiary-container": "#3c302b",
+                        "on-tertiary-fixed-variant": "#51443f",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#241915",
+                        "primary-container": "#2d3436",
+                        "on-secondary-container": "#606366",
+                        "inverse-surface": "#313030",
+                        "secondary": "#5c5e62",
+                        "primary": "#181f21",
+                        "secondary-container": "#dedfe3",
+                        "inverse-primary": "#c1c8ca",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#e1e2e6",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#c5c6ca",
+                        "surface-tint": "#586062",
+                        "surface-container": "#f0eded",
+                        "outline-variant": "#c3c7c8",
+                        "on-surface-variant": "#434749",
+                        "tertiary": "#261b17",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#41484a",
+                        "surface-bright": "#fcf9f8",
+                        "outline": "#747879",
+                        "surface-container-high": "#eae7e7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "on-background": "#1b1b1c",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "12px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "container-padding": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": [
+                            "Inter"
+                        ],
+                        "title-sm": [
+                            "Inter"
+                        ],
+                        "body-sm": [
+                            "Inter"
+                        ],
+                        "display-lg": [
+                            "Inter"
+                        ],
+                        "label-sm": [
+                            "Inter"
+                        ],
+                        "headline-md": [
+                            "Inter"
+                        ],
+                        "label-bold": [
+                            "Inter"
+                        ]
+                    },
+                    "fontSize": {
+                        "body-md": [
+                            "16px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "title-sm": [
+                            "18px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-sm": [
+                            "14px",
+                            {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "display-lg": [
+                            "32px",
+                            {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "label-sm": [
+                            "12px",
+                            {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "headline-md": [
+                            "24px",
+                            {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "label-bold": [
+                            "12px",
+                            {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "700"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md antialiased">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full bg-surface-container-lowest dark:bg-zinc-900 border-b border-surface-container z-50 shadow-sm flex justify-between items-center px-4 h-16">
+        <div class="flex items-center gap-3">
+            <button
+                class="text-on-surface hover:bg-surface-container rounded-full p-2 transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+            </button>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container"
+                    style="font-variation-settings: 'FILL' 1;">shield_locked</span>
+                <span class="font-display-lg text-title-sm tracking-tight text-on-surface">Reportar Incidente</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button
+                class="text-on-surface hover:bg-surface-container rounded-full p-2 transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined">help</span>
+            </button>
+        </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="pt-20 px-4 md:px-lg max-w-2xl mx-auto space-y-lg">
+        <!-- Header Info -->
+        <div
+            class="bg-surface-container-lowest rounded-lg p-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant flex items-start gap-4">
+            <div
+                class="bg-error-container text-on-error-container p-3 rounded-full flex-shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+            </div>
+            <div>
+                <h2 class="font-title-sm text-title-sm text-on-surface mb-1">Reporte Rápido</h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Su reporte ayudará a otros conductores a
+                    evitar esta zona. En caso de emergencia médica, llame al 123 inmediatamente.</p>
+            </div>
+        </div>
+        <!-- Form Area -->
+        <form class="space-y-lg">
+            <!-- Ubicación Field -->
+            <div class="space-y-sm">
+                <label class="font-label-bold text-label-bold text-on-surface-variant uppercase"
+                    for="ubicacion">Ubicación</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-on-surface-variant">location_on</span>
+                    </div>
+                    <input
+                        class="block w-full pl-10 pr-10 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:ring-primary-container focus:border-primary-container"
+                        id="ubicacion" name="ubicacion" readonly="" type="text"
+                        value="Av. Pedro de Heredia, Sector Mercado de Bazurto" />
+                    <button
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-primary-container hover:text-on-surface"
+                        type="button">
+                        <span class="material-symbols-outlined">my_location</span>
+                    </button>
+                </div>
+                <p class="font-body-sm text-label-sm text-on-surface-variant mt-1">Ubicación actual detectada por GPS.
+                </p>
+            </div>
+            <!-- Tipo de Incidente Field -->
+            <div class="space-y-sm">
+                <label class="font-label-bold text-label-bold text-on-surface-variant uppercase"
+                    for="tipo_incidente">Tipo de Incidente</label>
+                <div class="relative">
+                    <select
+                        class="block w-full pl-3 pr-10 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:ring-primary-container focus:border-primary-container appearance-none"
+                        id="tipo_incidente" name="tipo_incidente">
+                        <option disabled="" selected="" value="">Seleccione una opción</option>
+                        <option value="robo">Robo o Intento de Robo</option>
+                        <option value="atraco">Atraco a mano armada</option>
+                        <option value="via_mal_estado">Vía en mal estado / Hueco peligroso</option>
+                        <option value="zona_insegura">Actividad sospechosa / Zona insegura</option>
+                        <option value="accidente">Accidente de tránsito</option>
+                        <option value="bloqueo">Bloqueo o manifestación</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                        <span class="material-symbols-outlined text-on-surface-variant">arrow_drop_down</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Descripción Field -->
+            <div class="space-y-sm">
+                <label class="font-label-bold text-label-bold text-on-surface-variant uppercase"
+                    for="descripcion">Descripción (Opcional)</label>
+                <textarea
+                    class="block w-full p-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:ring-primary-container focus:border-primary-container"
+                    id="descripcion" name="descripcion" placeholder="Añada detalles adicionales sobre el incidente..."
+                    rows="3"></textarea>
+            </div>
+            <!-- Fotos Field -->
+            <div class="space-y-sm">
+                <label class="font-label-bold text-label-bold text-on-surface-variant uppercase">Fotos
+                    (Opcional)</label>
+                <div
+                    class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-outline-variant border-dashed rounded-lg bg-surface hover:bg-surface-container transition-colors cursor-pointer">
+                    <div class="space-y-2 text-center">
+                        <span class="material-symbols-outlined text-on-surface-variant text-display-lg"
+                            style="font-size: 32px;">add_a_photo</span>
+                        <div class="flex text-body-sm text-on-surface-variant justify-center">
+                            <span
+                                class="relative cursor-pointer rounded-md font-label-bold text-primary-container focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary-container">
+                                <span>Subir un archivo</span>
+                                <input class="sr-only" id="file-upload" name="file-upload" type="file" />
+                            </span>
+                            <p class="pl-1">o arrastre y suelte</p>
+                        </div>
+                        <p class="text-label-sm text-on-surface-variant">PNG, JPG, GIF hasta 10MB</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button
+                    class="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-sm font-title-sm text-title-sm text-on-primary bg-primary-container hover:bg-inverse-surface focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container transition-colors"
+                    type="submit">
+                    <span class="material-symbols-outlined mr-2" style="font-variation-settings: 'FILL' 1;">send</span>
+                    Enviar Reporte
+                </button>
+            </div>
+        </form>
+    </main>
+    <!-- BottomNavBar -->
+    <!-- Not rendered based on Navigation Filter Rules:
+         "Automatic Suppression: You MUST exclude the navigation shell if the page intent is:
+         Linear/Transactional: Login, Sign-up, Onboarding, Checkout, or "Success/Confirmation" splash screens.
+         Task-Focused: Any sub-page featuring a "Close" or "Back" action that implies a temporary departure from the main navigation flow."
+         
+         Since this is an Incident Report Form (a task-focused screen with a back button), the bottom nav is suppressed to prioritize the task canvas.
+    -->
+</body>
+
+</html>
